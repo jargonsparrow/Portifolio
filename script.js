@@ -104,7 +104,7 @@ const BADGES = [
         issuer: 'Cisco Networking Academy',
         badge: './images/introduction-to-cybersecurity_Cisco.png',
         certificate: './images/introduction_certificate.png',
-        link: 'https://www.credly.com/users/benson-ngugi.0b426769/badges/credly'
+        link: 'https://www.credly.com/badges/269cf0b8-f19a-4f3c-bd13-f102e3d33acb'
     },
     { title: '', issuer: '', badge: '', certificate: '', link: '' },
     { title: '', issuer: '', badge: '', certificate: '', link: '' },
