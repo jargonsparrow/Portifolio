@@ -141,9 +141,15 @@ function renderBadges() {
                     </button>
                     <h2 class="skill-name">${item.title}</h2>
                     <p class="skill-description">${item.issuer}</p>
-                    <p2 class="skill-description">${item.info}</p>
+                    <button type="button" class="flip-hint">${item.info}</button>
                     ${link}
                 </article>`;
+        //From here
+        document.querySelectorAll('.flip-hint').forEach(hint => {
+            hint.addEventListener('click', () => {
+                hint.closest('.badge-card').querySelector('.flip').click();
+            });
+        });
     }).join('');
 
     document.querySelectorAll('.flip').forEach(button => {
