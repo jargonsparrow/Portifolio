@@ -103,7 +103,7 @@ const BADGES = [
         title: 'Introduction to Cybersecurity',
         issuer: 'Cisco Networking Academy',
         badge: './images/introduction-to-cybersecurity_Cisco.png',
-        certificate: './introduction_certificate.png',
+        certificate: './images/introduction_certificate.png',
         link: 'https://www.credly.com/users/benson-ngugi.0b426769/badges/credly'
     },
     { title: '', issuer: '', badge: '', certificate: '', link: '' },
@@ -128,8 +128,8 @@ function renderBadges() {
                     </article>`;
         }
         const link = item.link
-            ? `<a href="${item.link}" class="repo-btn" target="_blank" rel="noopener">View certificate online</a>`
-            : `<span class="repo-pending">Certificate link to be added</span>`;
+            ? `<a href="${item.link}" class="repo-btn" target="_blank" rel="noopener">https://www.credly.com/users/benson-ngugi.0b426769/badges/credly</a>`
+            : `<span class="repo-pending">Credly Link</span>`;
 
         return `<article class="skill-card badge-card">
                     <button type="button" class="flip" aria-pressed="false" aria-label="${item.title}: show certificate">
