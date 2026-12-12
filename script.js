@@ -141,6 +141,7 @@ function renderBadges() {
                     </button>
                     <h2 class="skill-name">${item.title}</h2>
                     <p class="skill-description">${item.issuer}</p>
+                    <p2 class="skill-description">${item.info}</p>
                     ${link}
                 </article>`;
     }).join('');
