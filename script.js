@@ -102,7 +102,7 @@ const BADGES = [
     {
         title: 'Introduction to Cybersecurity',
         issuer: 'Cisco Networking Academy',
-        badge: 'images/badges/badge-1.png',
+        badge: './images/introduction-to-cybersecurity_Cisco.png',
         certificate: 'images/badges/certificate-1.png',
         link: ''
     },
