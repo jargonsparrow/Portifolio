@@ -128,7 +128,7 @@ function renderBadges() {
                     </article>`;
         }
         const link = item.link
-            ? `<a href="${item.link}" class="repo-btn" target="_blank" rel="noopener">https://www.credly.com/badges/269cf0b8-f19a-4f3c-bd13-f102e3d33acb</a>`
+            ? `<a href="${item.link}" class="repo-btn" target="_blank" rel="noopener">Take a Look</a>`
             : `<span class="repo-pending">Certificate link to be added</span>`;
 
         return `<article class="skill-card badge-card">
