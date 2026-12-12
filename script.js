@@ -4,9 +4,9 @@ const PROJECTS = [
         title: 'NetWatch: Network Monitoring and Diagnostics Platform',
         description: 'A Python-based network monitoring platform designed to monitor device availability, measure response times, record network performance and generate diagnostic reports.',
         tags: ['Python', 'Networking', 'SQLite', 'APIs'],
-        status: 'development', // Change to 'completed' when ready
-        image: '',             // e.g. 'images/netwatch.png'
-        github: ''             // e.g. 'https://github.com/enmessara/netwatch'
+        status: 'development', 
+        image: '',           
+        github: ''            
     },
     {
         id: '02',
@@ -98,8 +98,65 @@ function renderProjects() {
     }).join('');
 }
 
+const BADGES = [
+    {
+        title: 'Introduction to Cybersecurity',
+        issuer: 'Cisco Networking Academy',
+        badge: 'images/badges/badge-1.png',
+        certificate: 'images/badges/certificate-1.png',
+        link: ''
+    },
+    { title: '', issuer: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', badge: '', certificate: '', link: '' }
+];
+
+function badgeImage(src, alt) {
+
+    return `<img src="${src}" alt="${alt}" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+            <span class="flip-missing" hidden>Add your image here:<br><code>${src}</code></span>`;
+}
+
+function renderBadges() {
+    document.getElementById('badge-grid').innerHTML = BADGES.map(item => {
+        if (!item.title) {
+            return `<article class="skill-card badge-card is-empty">
+                        <div class="badge-slot" aria-hidden="true">+</div>
+                        <h2 class="skill-name">Badge coming soon</h2>
+                    </article>`;
+        }
+        const link = item.link
+            ? `<a href="${item.link}" class="repo-btn" target="_blank" rel="noopener">View certificate online</a>`
+            : `<span class="repo-pending">Certificate link to be added</span>`;
+
+        return `<article class="skill-card badge-card">
+                    <button type="button" class="flip" aria-pressed="false" aria-label="${item.title}: show certificate">
+                        <span class="flip-inner">
+                            <span class="flip-face">${badgeImage(item.badge, item.title + ' badge')}</span>
+                            <span class="flip-face flip-back">${badgeImage(item.certificate, item.title + ' certificate')}</span>
+                        </span>
+                    </button>
+                    <h2 class="skill-name">${item.title}</h2>
+                    <p class="skill-description">${item.issuer}</p>
+                    ${link}
+                </article>`;
+    }).join('');
+
+    document.querySelectorAll('.flip').forEach(button => {
+        button.addEventListener('click', () => {
+            const flipped = button.getAttribute('aria-pressed') !== 'true';
+            const title = button.closest('.badge-card').querySelector('.skill-name').textContent;
+            button.setAttribute('aria-pressed', String(flipped));
+            button.setAttribute('aria-label', `${title}: show ${flipped ? 'badge' : 'certificate'}`);
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
+    renderBadges();
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
