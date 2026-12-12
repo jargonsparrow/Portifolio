@@ -102,15 +102,16 @@ const BADGES = [
     {
         title: 'Introduction to Cybersecurity',
         issuer: 'Cisco Networking Academy',
+        info: 'Click the Card',
         badge: './images/introduction-to-cybersecurity_Cisco.png',
         certificate: './images/introduction_certificate.png',
         link: 'https://www.credly.com/badges/269cf0b8-f19a-4f3c-bd13-f102e3d33acb'
     },
-    { title: '', issuer: '', badge: '', certificate: '', link: '' },
-    { title: '', issuer: '', badge: '', certificate: '', link: '' },
-    { title: '', issuer: '', badge: '', certificate: '', link: '' },
-    { title: '', issuer: '', badge: '', certificate: '', link: '' },
-    { title: '', issuer: '', badge: '', certificate: '', link: '' }
+    { title: '', issuer: '', info: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', info: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', info: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', info: '', badge: '', certificate: '', link: '' },
+    { title: '', issuer: '', info: '', badge: '', certificate: '', link: '' }
 ];
 
 function badgeImage(src, alt) {
